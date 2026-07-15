@@ -16,4 +16,10 @@ public interface BookCopyRepository extends JpaRepository<BookCopy, UUID> {
 
     @Query("SELECT COUNT(c) FROM BookCopy c WHERE c.book.bookId = :bookId")
     long countTotalByBookId(@Param("bookId") UUID bookId);
+
+    @Query("SELECT COUNT(c) FROM BookCopy c WHERE c.book.bookId = :bookId AND c.status = 'BORROWED'")
+    long countBorrowedByBookId(@Param("bookId") UUID bookId);
+
+    @Query("SELECT COUNT(c) FROM BookCopy c WHERE c.book.bookId = :bookId AND c.status = 'OVERDUE'")
+    long countOverdueByBookId(@Param("bookId") UUID bookId);
 }

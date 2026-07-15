@@ -60,4 +60,9 @@ public class BookController {
                                                         @Valid @RequestBody CopyStatusRequest request) {
         return ResponseEntity.ok(bookService.updateCopyStatus(copyId, request));
     }
+
+    @GetMapping("/books/{bookId}/report")
+    public ResponseEntity<BookReport> getBookReport(@PathVariable UUID bookId) {
+        return ResponseEntity.ok(bookService.getBookReport(bookId));
+    }
 }
