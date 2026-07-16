@@ -23,19 +23,19 @@ export default function AddCopy() {
   }, [id]);
 
   async function handleAddCopy() {
-    if (!barcode.trim()) { toast('Enter a barcode for the copy.'); return; }
+    if (!barcode.trim()) { toast('A barcode is required for each copy.'); return; }
     setAdding(true);
     try {
       const copy = await apiFetch(`/api/books/${id}/copies`, {
         method: 'POST',
         body: JSON.stringify({ barcode: barcode.trim(), location: location.trim() || undefined }),
       });
-      toast('Copy added.', barcode.trim());
+      toast('Copy added successfully.', barcode.trim());
       setCopies(prev => [...prev, copy]);
       setBarcode('');
       setLocation('');
     } catch (err) {
-      const msg = err?.body?.message || err?.body?.error || 'Failed to add copy.';
+      const msg = err?.body?.message || err?.body?.error || 'Failed to add copy. Please try again.';
       toast(msg);
     } finally {
       setAdding(false);
@@ -44,7 +44,7 @@ export default function AddCopy() {
 
   function handleDone() {
     navigate('/catalog');
-    toast('Catalogue updated.');
+    toast('Catalogue updated successfully.');
   }
 
   const inputBase = { width: '100%', boxSizing: 'border-box', padding: '11px 13px', border: '1px solid var(--border-strong)', borderRadius: 10, font: '400 15px var(--ui)', background: '#fff', color: 'var(--text)', outline: 'none' };
@@ -61,7 +61,7 @@ export default function AddCopy() {
           </span>
           <span style={{ font: '500 12.5px var(--ui)', color: 'var(--faint)' }}>→</span>
           <span style={{ font: '600 12px var(--ui)', color: '#fff', background: 'var(--primary)', width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>2</span>
-          <span style={{ font: '500 13px var(--ui)', color: 'var(--muted)', marginLeft: 4 }}>Now add copies</span>
+          <span style={{ font: '500 13px var(--ui)', color: 'var(--muted)', marginLeft: 4 }}>Add physical copies</span>
         </div>
 
         {book && (
@@ -88,7 +88,7 @@ export default function AddCopy() {
             <button onClick={handleAddCopy} disabled={adding}
               style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: '#fff', color: 'var(--primary)', border: '1px solid var(--primary)', borderRadius: 10, padding: 12, font: '600 14px var(--ui)', cursor: adding ? 'wait' : 'pointer', opacity: adding ? 0.7 : 1 }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              {adding ? 'Adding…' : 'Add copy'}
+              {adding ? 'Adding…' : 'Add Copy'}
             </button>
             <button onClick={handleDone}
               style={{ flex: 1, background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 10, padding: 12, font: '600 14px var(--ui)', cursor: 'pointer' }}>
@@ -97,10 +97,10 @@ export default function AddCopy() {
           </div>
         </div>
 
-        <h3 style={{ font: '600 18px var(--serif)', color: 'var(--text)', margin: '0 0 14px' }}>Copies added ({copies.length})</h3>
+        <h3 style={{ font: '600 1rem var(--ui)', color: 'var(--text)', margin: '0 0 14px' }}>Copies added ({copies.length})</h3>
         {copies.length === 0 && (
           <div style={{ background: 'var(--surface-2)', border: '1px dashed var(--border-strong)', borderRadius: 12, padding: 26, textAlign: 'center', color: 'var(--muted)', font: '400 13.5px var(--ui)' }}>
-            No copies yet — add at least one so the book can be borrowed.
+            No copies added yet. Add at least one to make this title available for borrowing.
           </div>
         )}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

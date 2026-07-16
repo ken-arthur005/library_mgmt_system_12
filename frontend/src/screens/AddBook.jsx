@@ -19,7 +19,7 @@ export default function AddBook() {
     e.preventDefault();
     setError('');
     if (!form.isbn.trim() || !form.title.trim() || !form.author.trim()) {
-      setError('ISBN, title and author are required.'); return;
+      setError('Please provide the ISBN, title, and author to continue.'); return;
     }
     setLoading(true);
     try {
@@ -27,10 +27,10 @@ export default function AddBook() {
         method: 'POST',
         body: JSON.stringify({ isbn: form.isbn.trim(), title: form.title.trim(), author: form.author.trim(), category: form.category }),
       });
-      toast('Book saved.', 'Now add at least one copy.');
+      toast('Title saved.', 'Add at least one copy to make it available for borrowing.');
       navigate(`/dashboard/books/${book.book_id}/copies`);
     } catch (err) {
-      const msg = err?.body?.message || err?.body?.error || 'Failed to save book.';
+      const msg = err?.body?.message || err?.body?.error || 'Failed to save the title. Please try again.';
       setError(msg);
     } finally {
       setLoading(false);
@@ -56,10 +56,10 @@ export default function AddBook() {
           <span style={{ font: '600 12px var(--ui)', color: '#fff', background: 'var(--primary)', width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>1</span>
           <span style={{ font: '500 12.5px var(--ui)', color: 'var(--faint)' }}>→</span>
           <span style={{ font: '600 12px var(--ui)', color: 'var(--muted)', background: 'var(--surface-2)', border: '1px solid var(--border)', width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>2</span>
-          <span style={{ font: '500 13px var(--ui)', color: 'var(--muted)', marginLeft: 4 }}>Book details, then copies</span>
+          <span style={{ font: '500 13px var(--ui)', color: 'var(--muted)', marginLeft: 4 }}>Enter book details, then add copies</span>
         </div>
 
-        <h1 style={{ font: '600 28px var(--serif)', letterSpacing: '-.005em', margin: '10px 0 26px' }}>Add a new book</h1>
+        <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '10px 0 26px' }}>Add a new title</h1>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 28 }}>
           <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 18 }}>
@@ -69,11 +69,11 @@ export default function AddBook() {
             </div>
             <div>
               <label style={labelStyle}>Title</label>
-              <input value={form.title} onChange={set('title')} placeholder="Book title" style={inputBase} onFocus={focusOn} onBlur={focusOff} />
+              <input value={form.title} onChange={set('title')} placeholder="Enter title" style={inputBase} onFocus={focusOn} onBlur={focusOff} />
             </div>
             <div>
               <label style={labelStyle}>Author</label>
-              <input value={form.author} onChange={set('author')} placeholder="Author name" style={inputBase} onFocus={focusOn} onBlur={focusOff} />
+              <input value={form.author} onChange={set('author')} placeholder="Enter author name" style={inputBase} onFocus={focusOn} onBlur={focusOff} />
             </div>
             <div>
               <label style={labelStyle}>Category</label>
@@ -84,7 +84,7 @@ export default function AddBook() {
             {error && <div style={{ background: 'var(--bad-bg)', color: 'var(--bad-fg)', font: '500 13px var(--ui)', padding: '10px 13px', borderRadius: 9 }}>{error}</div>}
             <button type="submit" disabled={loading}
               style={{ width: '100%', background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 10, padding: 13, font: '600 15px var(--ui)', cursor: loading ? 'wait' : 'pointer', opacity: loading ? 0.7 : 1 }}>
-              {loading ? 'Saving…' : 'Save & add copies →'}
+              {loading ? 'Saving…' : 'Save and add copies'}
             </button>
           </form>
         </div>

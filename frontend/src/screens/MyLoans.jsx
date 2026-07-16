@@ -43,10 +43,10 @@ export default function MyLoans() {
     setReturning(loanId);
     try {
       await apiFetch(`/api/loans/${loanId}/return`, { method: 'POST' });
-      toast('Return request submitted.', 'The librarian will confirm receipt of ' + title + '.');
+      toast('Return request received.', 'A librarian will confirm receipt of ' + title + '.');
       await load();
     } catch {
-      toast('Something went wrong. Try again in a moment.');
+      toast('An error occurred. Please try again.');
     } finally {
       setReturning(null);
     }
@@ -69,7 +69,7 @@ export default function MyLoans() {
   return (
     <AppChrome>
       <main style={{ maxWidth: 880, margin: '0 auto', padding: '40px 24px 90px', animation: 'fadeUp .35s ease' }}>
-        <h1 style={{ font: '600 38px var(--serif)', letterSpacing: '-.01em', lineHeight: 1.13, margin: '0 0 22px' }}>My loans</h1>
+        <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '0 0 22px' }}>My loans</h1>
 
         <div style={{ display: 'inline-flex', gap: 3, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 11, padding: 4, marginBottom: 24 }}>
           {tabBtn('active', 'Active', active.length)}
@@ -80,7 +80,7 @@ export default function MyLoans() {
 
         {!loading && tab === 'active' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {active.length === 0 && <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--muted)', font: '400 16px var(--serif)' }}>No active loans. Browse the catalogue to borrow a book.</div>}
+            {active.length === 0 && <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--muted)', font: '400 15px var(--ui)' }}>You have no active loans. Browse the catalogue to borrow a book.</div>}
             {active.map(ln => {
               const copy   = copies[ln.copy_id] ?? {};
               const title  = copy.title  ?? ln.copy_id;
@@ -94,20 +94,21 @@ export default function MyLoans() {
               const overdue = isBorrowed && dleft !== null && dleft < 0;
 
               let statusText, statusColor;
-              if (isPending) { statusText = 'Awaiting librarian approval'; statusColor = 'var(--accent-text)'; }
-              else if (isPendingReturn) { statusText = 'Return pending confirmation'; statusColor = 'var(--accent-text)'; }
+              if (isPending) { statusText = 'Pending librarian approval'; statusColor = 'var(--accent-text)'; }
+              else if (isPendingReturn) { statusText = 'Return awaiting confirmation'; statusColor = 'var(--accent-text)'; }
               else if (overdue) { statusText = `${Math.abs(dleft)} day${Math.abs(dleft) === 1 ? '' : 's'} overdue`; statusColor = 'var(--bad-fg)'; }
               else if (dleft === 0) { statusText = 'Due today'; statusColor = 'var(--accent-text)'; }
               else if (dleft === 1) { statusText = 'Due tomorrow'; statusColor = 'var(--accent-text)'; }
               else { statusText = `Due in ${dleft} days`; statusColor = 'var(--muted)'; }
 
               const fineEst = ln.current_fine_estimate ?? 0;
-              const accentColor = isPending || isPendingReturn ? 'var(--accent)' : overdue ? 'var(--bad-fg)' : 'var(--primary)';
+              const cardBg = overdue ? 'var(--bad-bg)' : 'var(--surface)';
+              const cardBorder = overdue ? 'var(--bad-fg)' : 'var(--border)';
 
               return (
-                <div key={ln.loan_id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, padding: '20px 22px', display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap', borderLeft: `3px solid ${accentColor}` }}>
+                <div key={ln.loan_id} style={{ background: cardBg, border: `1px solid ${cardBorder}`, borderRadius: 14, padding: '20px 22px', display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
                   <div style={{ flex: 1, minWidth: 200 }}>
-                    <div style={{ font: '600 18px var(--serif)', color: 'var(--text)', marginBottom: 3 }}>{title}</div>
+                    <div style={{ font: '600 1rem var(--serif)', color: 'var(--text)', marginBottom: 3 }}>{title}</div>
                     {author && <div style={{ font: '400 13px var(--ui)', color: 'var(--muted)' }}>{author}</div>}
                     {!isPending && (
                       <div style={{ display: 'flex', gap: 18, marginTop: 13, flexWrap: 'wrap' }}>
@@ -129,7 +130,7 @@ export default function MyLoans() {
                   </div>
                   <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
                     <div style={{ font: '600 13.5px var(--ui)', color: statusColor }}>{statusText}</div>
-                    {overdue && <div style={{ font: '500 12.5px var(--ui)', color: 'var(--bad-fg)', background: 'var(--bad-bg)', padding: '3px 9px', borderRadius: 7 }}>Fine so far {money(fineEst)}</div>}
+                    {overdue && <div style={{ font: '500 12.5px var(--ui)', color: 'var(--bad-fg)', background: 'var(--bad-bg)', padding: '3px 9px', borderRadius: 7 }}>Accrued fine: {money(fineEst)}</div>}
                     {isBorrowed && (
                       <button onClick={() => handleRequestReturn(ln.loan_id, title)} disabled={returning === ln.loan_id}
                         style={{ background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 9, padding: '9px 18px', font: '600 13.5px var(--ui)', cursor: returning === ln.loan_id ? 'wait' : 'pointer', opacity: returning === ln.loan_id ? 0.7 : 1 }}>
@@ -151,7 +152,7 @@ export default function MyLoans() {
 
         {!loading && tab === 'past' && (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden' }}>
-            {past.length === 0 && <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--muted)', font: '400 16px var(--serif)' }}>No past loans yet.</div>}
+            {past.length === 0 && <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--muted)', font: '400 15px var(--ui)' }}>No previous loans on record.</div>}
             {past.map(ln => {
               const copy      = copies[ln.copy_id] ?? {};
               const title     = copy.title ?? ln.copy_id;
@@ -160,10 +161,10 @@ export default function MyLoans() {
               return (
                 <div key={ln.loan_id} style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '17px 22px', borderBottom: '1px solid var(--border)' }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ font: '600 15px var(--serif)', color: 'var(--text)' }}>{title}</div>
+                    <div style={{ font: '600 15px var(--serif)', color: 'var(--text)', fontStyle: 'italic' }}>{title}</div>
                     <div style={{ font: '400 12.5px var(--ui)', color: 'var(--muted)', marginTop: 2 }}>
                       {isReject
-                        ? `Requested ${fmt(ln.borrow_date)} · Rejected by librarian`
+                        ? `Requested ${fmt(ln.borrow_date)} · Rejected by the librarian`
                         : `Borrowed ${fmt(ln.borrow_date)} · Returned ${fmt(ln.return_date)}`}
                     </div>
                   </div>

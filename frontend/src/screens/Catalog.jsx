@@ -44,9 +44,9 @@ export default function Catalog() {
       <main style={{ maxWidth: 1120, margin: '0 auto', padding: '40px 24px 90px', animation: 'fadeUp .35s ease' }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', marginBottom: 26 }}>
           <div>
-            <h1 style={{ font: '600 38px var(--serif)', letterSpacing: '-.01em', lineHeight: 1.13, margin: '0 0 5px' }}>Catalogue</h1>
+            <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '0 0 5px' }}>Catalogue</h1>
             <p style={{ font: '400 15px var(--ui)', color: 'var(--muted)', margin: 0 }}>
-              {loading ? 'Loading…' : `${books.length} of ${total} titles`}
+              {loading ? 'Loading…' : `${books.length} of ${total} titles in catalogue`}
             </p>
           </div>
           <div style={{ position: 'relative', width: 'min(340px, 100%)' }}>
@@ -55,7 +55,7 @@ export default function Catalog() {
             </span>
             <input
               value={search} onChange={e => setSearch(e.target.value)}
-              placeholder="Search by title or author"
+              placeholder="Search titles or authors"
               style={{ width: '100%', boxSizing: 'border-box', padding: '11px 13px 11px 38px', border: '1px solid var(--border-strong)', borderRadius: 10, font: '400 14px var(--ui)', background: '#fff', color: 'var(--text)', outline: 'none' }}
               onFocus={e => { e.target.style.borderColor = 'var(--primary)'; }}
               onBlur={e => { e.target.style.borderColor = 'var(--border-strong)'; }}
@@ -68,21 +68,21 @@ export default function Catalog() {
             const active = c === 'All' ? !category : category === c;
             return (
               <button key={c} onClick={() => setCategory(c === 'All' ? '' : c)}
-                style={{ background: active ? 'var(--primary)' : '#fff', color: active ? '#fff' : 'var(--muted)', border: `1px solid ${active ? 'var(--primary)' : 'var(--border-strong)'}`, borderRadius: 20, padding: '7px 15px', font: `${active ? 600 : 500} 13px var(--ui)`, cursor: 'pointer' }}>
+                style={{ background: active ? 'var(--primary-soft)' : 'var(--surface)', color: active ? 'var(--primary)' : 'var(--muted)', border: `1px solid ${active ? 'var(--primary)' : 'var(--border)'}`, borderRadius: 9999, padding: '6px 14px', font: `${active ? 600 : 500} 13px var(--ui)`, cursor: 'pointer' }}>
                 {c}
               </button>
             );
           })}
           <div style={{ width: 1, height: 22, background: 'var(--border)', margin: '0 4px' }} />
           <button onClick={() => setAvail(v => !v)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: availableOnly ? 'var(--primary-soft)' : '#fff', color: availableOnly ? 'var(--primary)' : 'var(--muted)', border: `1px solid ${availableOnly ? 'var(--primary)' : 'var(--border-strong)'}`, borderRadius: 20, padding: '7px 14px', font: `${availableOnly ? 600 : 500} 13px var(--ui)`, cursor: 'pointer' }}>
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: availableOnly ? 'var(--primary-soft)' : 'var(--surface)', color: availableOnly ? 'var(--primary)' : 'var(--muted)', border: `1px solid ${availableOnly ? 'var(--primary)' : 'var(--border)'}`, borderRadius: 9999, padding: '6px 14px', font: `${availableOnly ? 600 : 500} 13px var(--ui)`, cursor: 'pointer' }}>
             <span style={{ width: 9, height: 9, borderRadius: '50%', background: availableOnly ? 'var(--primary)' : 'var(--faint)', flexShrink: 0 }} />
-            Available only
+            Available copies only
           </button>
         </div>
 
         {!loading && books.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '70px 20px', color: 'var(--muted)', font: '400 16px var(--serif)' }}>No books match those filters.</div>
+          <div style={{ textAlign: 'center', padding: '70px 20px', color: 'var(--muted)', font: '400 15px var(--ui)' }}>No results found for the selected filters.</div>
         )}
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 16 }}>
@@ -101,7 +101,7 @@ export default function Catalog() {
                 <div style={{ font: '400 15px var(--serif)', color: 'var(--muted)', marginBottom: 18 }}>{book.author}</div>
                 <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 10px', borderRadius: 20, font: '600 12px var(--ui)', background: hasCopies && avail > 0 ? 'var(--ok-bg)' : 'var(--bad-bg)', color: hasCopies && avail > 0 ? 'var(--ok-fg)' : 'var(--bad-fg)' }}>
-                    {hasCopies ? `${avail} / ${tot} available` : 'No copies'}
+                    {hasCopies ? `${avail} / ${tot} available` : 'No copies available'}
                   </span>
                 </div>
               </button>

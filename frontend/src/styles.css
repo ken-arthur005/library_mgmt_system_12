@@ -11,10 +11,10 @@ body {
   font-size: 15px;
   line-height: 1.5;
 }
-::placeholder { color: #a8a092; }
+::placeholder { color: var(--faint); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb {
-  background: #d8d0bf;
+  background: var(--border-strong);
   border-radius: 8px;
   border: 3px solid transparent;
   background-clip: content-box;
@@ -24,27 +24,27 @@ body {
   --ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 
-  /* Design tokens */
-  --bg: #f5f2ea;
-  --surface: #fffefb;
-  --surface-2: #faf7f0;
-  --border: #e8e2d5;
-  --border-strong: #dad2c1;
-  --text: #2a2620;
-  --muted: #766e60;
-  --faint: #9b9384;
-  --accent: #b0782a;
-  --accent-soft: #f6edda;
-  --accent-text: #7c531a;
-  --ok-bg: #e6f0e9;
-  --ok-fg: #2f6b48;
-  --bad-bg: #f6e7e3;
-  --bad-fg: #a83c2b;
-
-  /* Forest theme (default) */
-  --primary: #234739;
-  --primary-deep: #1a352b;
-  --primary-soft: #eaf0ec;
+  /* KNUST institutional palette */
+  --primary:        #1B365D;
+  --primary-deep:   #122444;
+  --primary-soft:   #EEF2F8;
+  --accent:         #D4AF37;
+  --accent-soft:    #FBF5DC;
+  --accent-text:    #8C6E0A;
+  --bg:             #F4F6F8;
+  --surface:        #FFFFFF;
+  --surface-2:      #EFF1F4;
+  --border:         #DDE1E7;
+  --border-strong:  #C5CBD5;
+  --text:           #333333;
+  --muted:          #6B7280;
+  --faint:          #9CA3AF;
+  --ok-bg:          #E6F0E9;
+  --ok-fg:          #2F6B48;
+  --bad-bg:         #F6E7E3;
+  --bad-fg:         #A83C2B;
+  --warn-bg:        #FFF3CD;
+  --warn-fg:        #875800;
 }
 
 @keyframes toastIn {

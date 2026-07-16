@@ -31,23 +31,23 @@ export default function AppChrome({ children }) {
 
   const name    = user?.full_name || '';
   const initial = name[0]?.toUpperCase() || 'U';
-  const roleLabel = isLibrarian ? 'Head Librarian' : (user?.member_type ? user.member_type.charAt(0) + user.member_type.slice(1).toLowerCase() + ' member' : 'Member');
+  const roleLabel = isLibrarian ? 'Librarian' : (user?.member_type ? user.member_type.charAt(0) + user.member_type.slice(1).toLowerCase() + ' Member' : 'Member');
 
   return (
     <>
-      <header style={{ position: 'sticky', top: 0, zIndex: 40, background: 'rgba(245,242,234,.86)', backdropFilter: 'blur(10px)', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ maxWidth: 1120, margin: '0 auto', padding: '0 24px', height: 62, display: 'flex', alignItems: 'center', gap: 22 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 11, flexShrink: 0 }}>
-            <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 30, height: 30, borderRadius: 8, background: 'var(--primary)', color: '#fff', font: '700 15px var(--serif)' }}>K</span>
-            <span style={{ font: '600 17px var(--serif)', color: 'var(--text)' }}>KNUST Library</span>
+      <header style={{ position: 'sticky', top: 0, zIndex: 40, background: 'var(--primary)', borderBottom: '1px solid var(--primary-deep)' }}>
+        <div style={{ maxWidth: 1120, margin: '0 auto', padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', gap: 22 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+            <img src="/logo.png" alt="KNUST Library" style={{ height: 36, width: 'auto', display: 'block' }} />
           </div>
 
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 3, flexWrap: 'wrap' }}>
+          <nav style={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
             {navItems.map(({ to, label }) => {
               const isActive = to === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(to);
               return (
-                <Link key={to} to={to} style={{ background: isActive ? 'var(--primary-soft)' : 'transparent', color: isActive ? 'var(--primary)' : 'var(--muted)', border: 'none', borderRadius: 9, padding: '8px 14px', font: `${isActive ? 600 : 500} 14px var(--ui)`, cursor: 'pointer', textDecoration: 'none', display: 'inline-block' }}>
+                <Link key={to} to={to} style={{ position: 'relative', color: isActive ? '#fff' : 'rgba(255,255,255,.7)', border: 'none', padding: '8px 14px', font: `${isActive ? 600 : 500} 14px var(--ui)`, cursor: 'pointer', textDecoration: 'none', display: 'inline-block' }}>
                   {label}
+                  {isActive && <span style={{ position: 'absolute', bottom: 0, left: 14, right: 14, height: 2, borderRadius: 1, background: 'var(--accent)' }} />}
                 </Link>
               );
             })}
@@ -55,16 +55,16 @@ export default function AppChrome({ children }) {
 
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
             <div style={{ textAlign: 'right', lineHeight: 1.25 }}>
-              <div style={{ font: '600 13.5px var(--ui)', color: 'var(--text)' }}>{name}</div>
-              <div style={{ font: '400 13px var(--ui)', color: 'var(--muted)' }}>{roleLabel}</div>
+              <div style={{ font: '600 13.5px var(--ui)', color: '#fff' }}>{name}</div>
+              <div style={{ font: '400 12px var(--ui)', color: 'rgba(255,255,255,.65)' }}>{roleLabel}</div>
             </div>
-            <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: '50%', background: 'var(--primary-soft)', color: 'var(--primary)', font: '600 14px var(--ui)', flexShrink: 0 }}>{initial}</span>
+            <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,.15)', color: '#fff', font: '600 13px var(--ui)', flexShrink: 0 }}>{initial}</span>
             <button
               onClick={handleLogout}
               title="Sign out"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: 9, background: 'transparent', border: '1px solid var(--border-strong)', color: 'var(--muted)', cursor: 'pointer' }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 8, background: 'transparent', border: '1px solid rgba(255,255,255,.25)', color: 'rgba(255,255,255,.8)', cursor: 'pointer' }}
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                 <polyline points="16 17 21 12 16 7"/>
                 <line x1="21" y1="12" x2="9" y2="12"/>

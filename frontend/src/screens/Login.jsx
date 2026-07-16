@@ -18,7 +18,7 @@ export default function Login() {
       const user = await login(email, password);
       navigate(user.role === 'LIBRARIAN' ? '/dashboard' : '/catalog', { replace: true });
     } catch {
-      setError('Invalid email or password.');
+      setError('Incorrect email or password. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -37,19 +37,17 @@ export default function Login() {
       {/* brand side */}
       <div style={{ background: 'var(--primary)', color: '#fff', padding: '56px 6vw', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0)', backgroundSize: '22px 22px' }} />
-        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 38, height: 38, borderRadius: 10, background: 'rgba(255,255,255,.12)', font: '700 19px var(--serif)' }}>K</span>
-          <div style={{ font: '500 14px var(--ui)', opacity: 0.92 }}>University Library</div>
+        <div style={{ position: 'relative' }}>
+          <img src="/logo.png" alt="KNUST Library" style={{ height: 44, width: 'auto', display: 'block' }} />
         </div>
         <div style={{ position: 'relative', maxWidth: 440 }}>
-          <div style={{ font: 'italic 400 16px var(--serif)', color: 'var(--accent-soft)', opacity: 0.85, marginBottom: 18 }}>Kwame Nkrumah University of Science &amp; Technology</div>
-          <h1 style={{ font: '600 40px/1.12 var(--serif)', letterSpacing: '-.01em', margin: '0 0 18px' }}>Every title in the stacks, a click away.</h1>
-          <p style={{ font: '400 18px/1.65 var(--serif)', opacity: 0.82, margin: 0 }}>Search the catalogue, borrow from any branch, and track your loans and fines — all from one quiet, well-kept place.</p>
+          <h1 style={{ font: '600 40px/1.12 var(--serif)', letterSpacing: '-.01em', margin: '0 0 18px' }}>Access the full library collection, from any device.</h1>
+          <p style={{ font: '400 18px/1.65 var(--serif)', opacity: 0.82, margin: 0 }}>Search the catalogue, borrow copies, and manage your loans and fines from a single account.</p>
           <div style={{ marginTop: 34, display: 'flex', flexDirection: 'column', gap: 14 }}>
             {[
-              'Browse thousands of titles across every faculty',
-              'Borrow books and track due dates in real time',
-              'Manage your account and view fines online',
+              'Search titles across all faculties and departments',
+              'Borrow copies and monitor your due dates in real time',
+              'Check your account status and outstanding fines online',
             ].map(text => (
               <div key={text} style={{ display: 'flex', alignItems: 'center', gap: 12, font: '500 14.5px var(--ui)', opacity: 0.92 }}>
                 <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: '50%', background: 'rgba(255,255,255,.12)', flexShrink: 0 }}>
@@ -60,14 +58,14 @@ export default function Login() {
             ))}
           </div>
         </div>
-        <div style={{ position: 'relative', font: 'italic 400 14px var(--serif)', opacity: 0.6 }}>Kumasi · Ghana — open Mon–Sat, 8am to 9pm</div>
+        <div style={{ position: 'relative', font: '400 13px var(--ui)', opacity: 0.6 }}>Kumasi, Ghana. Open Monday to Saturday, 8am to 9pm.</div>
       </div>
 
       {/* form side */}
       <div style={{ background: 'var(--bg)', padding: '56px 6vw', display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '100vh' }}>
         <div style={{ width: '100%', maxWidth: 380, margin: '0 auto' }}>
-          <h2 style={{ font: '600 28px var(--serif)', letterSpacing: '-.005em', margin: '0 0 6px' }}>Welcome back</h2>
-          <p style={{ font: '400 16px var(--serif)', color: 'var(--muted)', margin: '0 0 30px' }}>Sign in to your library account.</p>
+          <h2 style={{ font: '600 1.5rem/1.25 var(--ui)', letterSpacing: '-.005em', margin: '0 0 6px' }}>Sign in</h2>
+          <p style={{ font: '400 15px var(--ui)', color: 'var(--muted)', margin: '0 0 30px' }}>Use your registered email and password to continue.</p>
 
           <form onSubmit={handleSubmit}>
             <label style={{ display: 'block', font: '500 13px var(--ui)', color: 'var(--muted)', marginBottom: 7 }}>Email address</label>
@@ -94,8 +92,8 @@ export default function Login() {
           </form>
 
           <p style={{ textAlign: 'center', font: '400 14px var(--ui)', color: 'var(--muted)', margin: '10px 0 0' }}>
-            New here?{' '}
-            <Link to="/register" style={{ color: 'var(--primary)', font: '600 14px var(--ui)', textDecoration: 'underline', textUnderlineOffset: 2 }}>Create an account</Link>
+            Don't have an account?{' '}
+            <Link to="/register" style={{ color: 'var(--primary)', font: '600 14px var(--ui)', textDecoration: 'underline', textUnderlineOffset: 2 }}>Register now</Link>
           </p>
         </div>
       </div>

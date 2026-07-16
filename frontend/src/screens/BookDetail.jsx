@@ -53,21 +53,21 @@ export default function BookDetail() {
         method: 'POST',
         body: JSON.stringify({ copy_id: copyId }),
       });
-      toast('Request submitted!', 'The librarian will review and approve your request.');
+      toast('Borrow request submitted.', 'A librarian will review and process your request.');
       await loadBook();
     } catch (err) {
       const status = err?.status;
       const msg    = err?.body?.message || '';
       if (status === 409 && msg.toLowerCase().includes('limit')) {
-        setReason("You've reached your loan limit. Return a book before borrowing.");
+        setReason('Your active loan limit has been reached. Return a book to borrow another.');
       } else if (status === 409) {
-        setReason('This copy was just borrowed by someone else. Try another copy.');
+        setReason('This copy is no longer available. Please select a different copy.');
       } else if (status === 403 && msg.toLowerCase().includes('suspend')) {
-        setReason('Your account is suspended. Please visit the library desk.');
+        setReason('Your account has been suspended. Visit the library desk for assistance.');
       } else if (status === 403) {
-        setReason("You don't have permission for that.");
+        setReason('You do not have the required permissions for this action.');
       } else {
-        setReason('Something went wrong. Try again in a moment.');
+        setReason('An error occurred. Please try again shortly.');
       }
     } finally {
       setBorrowing(null);
@@ -124,14 +124,14 @@ export default function BookDetail() {
           <div style={{ marginBottom: 18 }}>
             <button onClick={() => navigate(`/dashboard/books/${id}/copies`)}
               style={{ background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 10, padding: '10px 18px', font: '600 14px var(--ui)', cursor: 'pointer' }}>
-              + Add copy
+              + Add Copy
             </button>
           </div>
         )}
 
-        <h3 style={{ font: '600 18px var(--serif)', color: 'var(--text)', margin: '0 0 14px' }}>Copies</h3>
+        <h3 style={{ font: '600 1rem var(--ui)', color: 'var(--text)', margin: '0 0 14px' }}>Copies</h3>
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden' }}>
-          {copies.length === 0 && <div style={{ padding: '40px 22px', color: 'var(--muted)', font: '400 14px var(--serif)' }}>No copies available yet.</div>}
+          {copies.length === 0 && <div style={{ padding: '40px 22px', color: 'var(--muted)', font: '400 14px var(--ui)' }}>No copies have been added for this title yet.</div>}
           {copies.map(cp => {
             const bd      = badge(cp.status);
             const canBorrow = !isLibrarian && cp.status === 'AVAILABLE';
@@ -146,7 +146,7 @@ export default function BookDetail() {
                 {!isLibrarian && cp.status === 'AVAILABLE' && (
                   <button onClick={() => borrow(cp.copy_id)} disabled={busy}
                     style={{ background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 16px', font: '600 13px var(--ui)', cursor: busy ? 'wait' : 'pointer', flexShrink: 0, opacity: busy ? 0.7 : 1 }}>
-                    {busy ? 'Requesting…' : 'Request to Borrow'}
+                    {busy ? 'Submitting…' : 'Request to Borrow'}
                   </button>
                 )}
                 {!isLibrarian && cp.status !== 'AVAILABLE' && (

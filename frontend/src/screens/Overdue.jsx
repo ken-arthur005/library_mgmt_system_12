@@ -47,19 +47,19 @@ export default function Overdue() {
   return (
     <AppChrome>
       <main style={{ maxWidth: 1000, margin: '0 auto', padding: '40px 24px 90px', animation: 'fadeUp .35s ease' }}>
-        <h1 style={{ font: '600 38px var(--serif)', letterSpacing: '-.01em', lineHeight: 1.13, margin: '0 0 5px' }}>Overdue loans</h1>
+        <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '0 0 5px' }}>Overdue loans</h1>
         <p style={{ font: '400 15px var(--ui)', color: 'var(--muted)', margin: '0 0 24px' }}>
-          {loading ? 'Loading…' : `${loans.length} ${loans.length === 1 ? 'loan' : 'loans'} past due`}
+          {loading ? 'Loading…' : `${loans.length} overdue ${loans.length === 1 ? 'loan' : 'loans'}`}
         </p>
 
         {!loading && loans.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '70px 20px', color: 'var(--muted)', font: '400 16px var(--serif)' }}>Nothing overdue right now.</div>
+          <div style={{ textAlign: 'center', padding: '70px 20px', color: 'var(--muted)', font: '400 15px var(--ui)' }}>No loans are currently overdue.</div>
         )}
 
         {!loading && loans.length > 0 && (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1.6fr .8fr 1fr', gap: 14, padding: '13px 22px', background: 'var(--surface-2)', borderBottom: '1px solid var(--border)', font: '600 12px var(--ui)', letterSpacing: '.02em', color: 'var(--faint)' }}>
-              <div>Member</div><div>Book</div><div>Overdue</div><div style={{ textAlign: 'right' }}>Action</div>
+              <div>Member</div><div>Title</div><div>Days Overdue</div><div style={{ textAlign: 'right' }}>Action</div>
             </div>
             {sorted.map(loan => {
               const user  = names[loan.user_id];

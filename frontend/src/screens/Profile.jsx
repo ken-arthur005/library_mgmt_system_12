@@ -22,14 +22,14 @@ export default function Profile() {
   const idRow = me.member_type === 'STAFF'
     ? { k: 'Staff ID', v: me.staff_id || '—' }
     : me.member_type === 'STUDENT'
-    ? { k: 'Matric number', v: me.matric_no || '—' }
+    ? { k: 'Index number', v: me.matric_no || '—' }
     : null;
 
   const rows = [
     { k: 'Email',       v: me.email || '—' },
     { k: 'Phone',       v: me.phone || '—' },
     ...(idRow ? [idRow] : []),
-    { k: 'Member type', v: me.member_type ? me.member_type.charAt(0) + me.member_type.slice(1).toLowerCase() : '—' },
+    { k: 'Account type', v: me.member_type ? me.member_type.charAt(0) + me.member_type.slice(1).toLowerCase() : '—' },
   ];
 
   const joinedDate = me.created_at
@@ -39,7 +39,7 @@ export default function Profile() {
   return (
     <AppChrome>
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '40px 24px 90px', animation: 'fadeUp .35s ease' }}>
-        <h1 style={{ font: '600 38px var(--serif)', letterSpacing: '-.01em', lineHeight: 1.13, margin: '0 0 24px' }}>My profile</h1>
+        <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '0 0 24px' }}>My profile</h1>
 
         {/* Library Card */}
         <div style={{ background: 'var(--primary)', color: '#fff', borderRadius: 16, padding: '26px 28px', position: 'relative', overflow: 'hidden', marginBottom: 26 }}>

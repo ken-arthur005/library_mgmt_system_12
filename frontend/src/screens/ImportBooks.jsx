@@ -15,7 +15,7 @@ const COL_ALIASES = {
 function parseWorkbook(wb) {
   const sheet = wb.Sheets[wb.SheetNames[0]];
   const raw = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-  if (!raw.length) return { rows: [], error: 'The spreadsheet is empty.' };
+  if (!raw.length) return { rows: [], error: 'The uploaded spreadsheet contains no data.' };
 
   const headers = Object.keys(raw[0]);
   const colMap = {};
@@ -24,7 +24,7 @@ function parseWorkbook(wb) {
   }
 
   const missing = ['isbn', 'title', 'author'].filter(c => !colMap[c]);
-  if (missing.length) return { rows: [], error: `Missing required columns: ${missing.join(', ')}.` };
+  if (missing.length) return { rows: [], error: `Required columns are missing: ${missing.join(', ')}.` };
 
   return {
     rows: raw
@@ -72,14 +72,14 @@ export default function ImportBooks() {
         const { rows: parsed, error } = parseWorkbook(wb);
         if (error) { setParseErr(error); return; }
         if (!parsed.length) {
-          setParseErr('No valid rows found. Make sure isbn, title, and author columns are filled.');
+          setParseErr('No valid entries found. Ensure the isbn, title, and author columns are completed.');
           return;
         }
         setParseErr('');
         setRows(parsed);
         setPhase('preview');
       } catch {
-        setParseErr('Could not read the file. Make sure it is a valid .xlsx or .xls file.');
+        setParseErr('Unable to read the file. Ensure it is a valid .xlsx or .xls spreadsheet.');
       }
     };
     reader.readAsArrayBuffer(file);
@@ -149,8 +149,8 @@ export default function ImportBooks() {
           Dashboard
         </button>
 
-        <h1 style={{ font: '600 28px var(--serif)', letterSpacing: '-.005em', margin: '0 0 6px' }}>Import catalogue</h1>
-        <p style={{ font: '400 15px var(--ui)', color: 'var(--muted)', margin: '0 0 28px' }}>Upload a spreadsheet to add multiple books at once.</p>
+        <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '0 0 6px' }}>Import catalogue</h1>
+        <p style={{ font: '400 15px var(--ui)', color: 'var(--muted)', margin: '0 0 28px' }}>Add multiple titles to the catalogue by uploading a spreadsheet.</p>
 
         {/* ── IDLE ── */}
         {phase === 'idle' && (
@@ -173,10 +173,10 @@ export default function ImportBooks() {
                 <line x1="12" y1="3" x2="12" y2="15"/>
               </svg>
               <div style={{ font: '600 15px var(--ui)', color: 'var(--text)', marginBottom: 6 }}>
-                Drop your spreadsheet here, or click to browse
+                Drop your spreadsheet here, or click to select a file
               </div>
               <div style={{ font: '400 13px var(--ui)', color: 'var(--muted)' }}>
-                Supports .xlsx and .xls files
+                Accepts .xlsx and .xls formats
               </div>
               <input ref={fileRef} type="file" accept=".xlsx,.xls" style={{ display: 'none' }}
                 onChange={e => processFile(e.target.files[0])} />
@@ -201,7 +201,7 @@ export default function ImportBooks() {
               <button onClick={downloadTemplate}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'none', border: '1px solid var(--border-strong)', borderRadius: 9, padding: '9px 16px', font: '600 13px var(--ui)', color: 'var(--text)', cursor: 'pointer' }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download template
+                Download Template
               </button>
             </div>
           </>
@@ -212,16 +212,16 @@ export default function ImportBooks() {
           <>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
               <div style={{ font: '500 14px var(--ui)', color: 'var(--muted)' }}>
-                <span style={{ font: '700 14px var(--ui)', color: 'var(--text)' }}>{rows.length}</span> books ready to import
+                <span style={{ font: '700 14px var(--ui)', color: 'var(--text)' }}>{rows.length}</span> titles ready to import
               </div>
               <div style={{ display: 'flex', gap: 10 }}>
                 <button onClick={reset}
                   style={{ background: 'none', border: '1px solid var(--border-strong)', borderRadius: 9, padding: '9px 16px', font: '600 13px var(--ui)', color: 'var(--muted)', cursor: 'pointer' }}>
-                  Choose another file
+                  Select a different file
                 </button>
                 <button onClick={runImport}
                   style={{ background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 9, padding: '9px 20px', font: '600 13px var(--ui)', cursor: 'pointer' }}>
-                  Import {rows.length} books →
+                  Import {rows.length} titles
                 </button>
               </div>
             </div>
@@ -260,11 +260,11 @@ export default function ImportBooks() {
         {/* ── IMPORTING ── */}
         {phase === 'importing' && (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: '48px 32px', textAlign: 'center' }}>
-            <div style={{ font: '600 20px var(--serif)', color: 'var(--text)', marginBottom: 8 }}>
-              Importing…
+            <div style={{ font: '600 1.25rem var(--ui)', color: 'var(--text)', marginBottom: 8 }}>
+              Importing titles…
             </div>
             <div style={{ font: '400 14px var(--ui)', color: 'var(--muted)', marginBottom: 28 }}>
-              {progress} of {rows.length} books processed
+              {progress} of {rows.length} titles processed
             </div>
             <div style={{ background: 'var(--border)', borderRadius: 99, height: 6, overflow: 'hidden', maxWidth: 360, margin: '0 auto' }}>
               <div style={{ height: '100%', background: 'var(--primary)', borderRadius: 99, width: `${(progress / rows.length) * 100}%`, transition: 'width .2s' }} />
@@ -277,12 +277,12 @@ export default function ImportBooks() {
           <>
             <div style={{ display: 'flex', gap: 14, marginBottom: 24 }}>
               <div style={{ flex: 1, background: 'var(--ok-bg)', border: '1px solid var(--ok-fg)', borderRadius: 14, padding: '18px 22px' }}>
-                <div style={{ font: '700 28px var(--serif)', color: 'var(--ok-fg)' }}>{succeeded}</div>
-                <div style={{ font: '500 13px var(--ui)', color: 'var(--ok-fg)', opacity: 0.8 }}>Books added</div>
+                <div style={{ font: '600 2rem/1 var(--ui)', color: 'var(--ok-fg)', fontVariantNumeric: 'tabular-nums' }}>{succeeded}</div>
+                <div style={{ font: '500 13px var(--ui)', color: 'var(--ok-fg)', opacity: 0.8 }}>Titles added</div>
               </div>
               {failed > 0 && (
                 <div style={{ flex: 1, background: 'var(--bad-bg)', border: '1px solid var(--bad-fg)', borderRadius: 14, padding: '18px 22px' }}>
-                  <div style={{ font: '700 28px var(--serif)', color: 'var(--bad-fg)' }}>{failed}</div>
+                  <div style={{ font: '600 2rem/1 var(--ui)', color: 'var(--bad-fg)', fontVariantNumeric: 'tabular-nums' }}>{failed}</div>
                   <div style={{ font: '500 13px var(--ui)', color: 'var(--bad-fg)', opacity: 0.8 }}>Failed</div>
                 </div>
               )}
@@ -322,11 +322,11 @@ export default function ImportBooks() {
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => navigate('/dashboard')}
                 style={{ background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 10, padding: '11px 22px', font: '600 14px var(--ui)', cursor: 'pointer' }}>
-                Go to dashboard
+                Return to Dashboard
               </button>
               <button onClick={reset}
                 style={{ background: 'none', border: '1px solid var(--border-strong)', borderRadius: 10, padding: '11px 22px', font: '600 14px var(--ui)', color: 'var(--text)', cursor: 'pointer' }}>
-                Import another file
+                Import another spreadsheet
               </button>
             </div>
           </>

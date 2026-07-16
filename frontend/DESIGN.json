@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-15T00:00:00Z",
+  "title": "Design System: KNUST Library Management System",
+  "extensions": {
+    "colorMeta": {
+      "primary":       { "role": "primary",   "displayName": "Institutional Navy",    "canonical": "#1B365D", "tonalRamp": ["#0a1525", "#122444", "#1B365D", "#2a4f82", "#3d6aa6", "#6b93c9", "#9fbde0", "#ccdcf0"] },
+      "primary-deep":  { "role": "primary",   "displayName": "Navy Deep",             "canonical": "#122444", "tonalRamp": ["#060e1b", "#0a1829", "#122444", "#1b3357", "#26466e", "#4a6d96", "#7b9bbf", "#b5cde0"] },
+      "primary-soft":  { "role": "primary",   "displayName": "Navy Tint",             "canonical": "#EEF2F8", "tonalRamp": ["#c5d1e5", "#d0daea", "#d9e3f0", "#e4ebf5", "#EEF2F8", "#f4f7fb", "#f8fafc", "#fcfdfe"] },
+      "accent":        { "role": "secondary", "displayName": "Antique Gold",          "canonical": "#D4AF37", "tonalRamp": ["#5c4a08", "#7a6210", "#9c7d18", "#b89228", "#D4AF37", "#dfc05f", "#e9d08a", "#f4e8bc"] },
+      "accent-soft":   { "role": "secondary", "displayName": "Gold Soft",             "canonical": "#FBF5DC", "tonalRamp": ["#c9b55a", "#d6c472", "#e2d38c", "#ede2a8", "#f5ecc2", "#FBF5DC", "#fdf9ee", "#fefcf7"] },
+      "accent-text":   { "role": "secondary", "displayName": "Gold Text",             "canonical": "#8C6E0A", "tonalRamp": ["#3d2f02", "#5a4506", "#6e5508", "#8C6E0A", "#a8840e", "#c4a020", "#d9bb4e", "#edd98a"] },
+      "bg":            { "role": "neutral",   "displayName": "Application Background","canonical": "#F4F6F8", "tonalRamp": ["#b8c0cc", "#c5cdd8", "#d2dae4", "#dfe5ee", "#ebeff4", "#F4F6F8", "#f9fafb", "#fdfdfe"] },
+      "surface":       { "role": "neutral",   "displayName": "Surface White",         "canonical": "#FFFFFF", "tonalRamp": ["#c4c9d0", "#d1d6dd", "#dde2e8", "#e9edf3", "#f2f5f8", "#f8f9fb", "#fcfcfd", "#FFFFFF"] },
+      "surface-2":     { "role": "neutral",   "displayName": "Surface Raised",        "canonical": "#EFF1F4", "tonalRamp": ["#b8bfc9", "#c7ced8", "#d5dce6", "#e3e8f0", "#EFF1F4", "#f5f7f9", "#f9fafb", "#fdfdfe"] },
+      "text":          { "role": "neutral",   "displayName": "Off-Black",             "canonical": "#333333", "tonalRamp": ["#111111", "#222222", "#333333", "#555555", "#777777", "#999999", "#bbbbbb", "#dddddd"] },
+      "text-muted":    { "role": "neutral",   "displayName": "Muted",                 "canonical": "#6B7280", "tonalRamp": ["#2a2d33", "#3d4047", "#4f535b", "#6B7280", "#848a96", "#9ca3af", "#b8bfc9", "#d5d9e0"] },
+      "ok-bg":         { "role": "semantic",  "displayName": "Success Background",    "canonical": "#E6F0E9", "tonalRamp": ["#1a4028", "#245533", "#2f6b48", "#3f8f61", "#5aae7d", "#8fcba4", "#bde0c9", "#E6F0E9"] },
+      "ok-fg":         { "role": "semantic",  "displayName": "Success Foreground",    "canonical": "#2F6B48", "tonalRamp": ["#0a2015", "#152d20", "#2F6B48", "#3f8f61", "#5aae7d", "#8fcba4", "#bde0c9", "#def0e5"] },
+      "bad-bg":        { "role": "semantic",  "displayName": "Error Background",      "canonical": "#F6E7E3", "tonalRamp": ["#5c1a11", "#7a2318", "#a83c2b", "#cf5040", "#e07060", "#ee9f95", "#f5c8c2", "#F6E7E3"] },
+      "bad-fg":        { "role": "semantic",  "displayName": "Error Foreground",      "canonical": "#A83C2B", "tonalRamp": ["#2e0e07", "#4a1710", "#A83C2B", "#cf5040", "#e07060", "#ee9f95", "#f5c8c2", "#fbe8e5"] },
+      "warn-bg":       { "role": "semantic",  "displayName": "Warning Background",    "canonical": "#FFF3CD", "tonalRamp": ["#6b4200", "#875800", "#a97000", "#c88c00", "#e0a800", "#f0c83a", "#f8dc80", "#FFF3CD"] },
+      "warn-fg":       { "role": "semantic",  "displayName": "Warning Foreground",    "canonical": "#875800", "tonalRamp": ["#2e1e00", "#4a2e00", "#6b4200", "#875800", "#a97000", "#c88c00", "#ddb040", "#f5dc90"] }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display",  "purpose": "Page-level screen titles. One per screen." },
+      "headline": { "displayName": "Headline", "purpose": "Section headers, dialog titles, card headings." },
+      "title":    { "displayName": "Title",    "purpose": "Subsection labels, table headers, form group headers." },
+      "body":     { "displayName": "Body",     "purpose": "All prose, descriptions, list content. Max 70ch." },
+      "label":    { "displayName": "Label",    "purpose": "Badges, button text, form labels, nav items. Uppercase for badges only." }
+    },
+    "shadows": [
+      { "name": "hover-lift", "value": "0 2px 8px rgba(27, 54, 93, 0.10)",                                                   "purpose": "Interactive cards (book catalog, member cards) on hover only. Removed at rest." },
+      { "name": "float",      "value": "0 4px 16px rgba(27, 54, 93, 0.12), 0 1px 4px rgba(27, 54, 93, 0.08)",                "purpose": "Dropdowns, modals, select menus, toast notifications. Navy-tinted." },
+      { "name": "focus-ring", "value": "0 0 0 3px rgba(27, 54, 93, 0.20)",                                                   "purpose": "Keyboard focus indicator on all interactive elements." }
+    ],
+    "motion": [
+      { "name": "standard",  "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for state transitions (background, border, opacity)." },
+      { "name": "ease-out",  "value": "cubic-bezier(0, 0, 0.2, 1)",   "purpose": "Reveal transitions — toast slide-in, card fade-up." },
+      { "name": "duration-fast",    "value": "150ms", "purpose": "Button hover, input focus border." },
+      { "name": "duration-default", "value": "200ms", "purpose": "Toast animation, card hover shadow, modal open." }
+    ],
+    "breakpoints": [
+      { "name": "sm",  "value": "640px"  },
+      { "name": "md",  "value": "768px"  },
+      { "name": "lg",  "value": "1024px" },
+      { "name": "xl",  "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action trigger. Used for borrow, submit, save, approve.",
+      "html": "<button class=\"ds-btn-primary\">Borrow Copy</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #1B365D; color: #FFFFFF; padding: 10px 20px; border-radius: 8px; border: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-primary:hover { background: #122444; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(27,54,93,0.20); } .ds-btn-primary:active { background: #0e1c38; } .ds-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative action. Used for cancel, back, view details.",
+      "html": "<button class=\"ds-btn-secondary\">View Details</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #FFFFFF; color: #1B365D; padding: 10px 20px; border-radius: 8px; border: 1px solid #1B365D; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-secondary:hover { background: #EEF2F8; } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(27,54,93,0.20); } .ds-btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive actions: suspend member, reject loan request.",
+      "html": "<button class=\"ds-btn-danger\">Suspend Member</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #F6E7E3; color: #A83C2B; padding: 10px 20px; border-radius: 8px; border: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-danger:hover { background: #edcfc8; } .ds-btn-danger:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(168,60,43,0.20); } .ds-btn-danger:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Status Badge — Available",
+      "kind": "chip",
+      "refersTo": "badge-available",
+      "description": "Copy is available to borrow.",
+      "html": "<span class=\"ds-badge ds-badge--available\">AVAILABLE</span>",
+      "css": ".ds-badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; } .ds-badge--available { background: #E6F0E9; color: #2F6B48; } .ds-badge--loaned { background: #F6E7E3; color: #A83C2B; } .ds-badge--pending { background: #FFF3CD; color: #875800; } .ds-badge--returned { background: #EEF2F8; color: #1B365D; } .ds-badge--overdue { background: #F6E7E3; color: #A83C2B; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard text field for forms, search, ISBN entry.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"ds-inp\">ISBN</label><input class=\"ds-input\" id=\"ds-inp\" type=\"text\" placeholder=\"Enter ISBN\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-field__label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; color: #333333; } .ds-input { background: #FFFFFF; color: #333333; border: 1px solid #DDE1E7; border-radius: 8px; padding: 10px 14px; font-size: 0.9375rem; font-weight: 400; line-height: 1.5; outline: none; transition: border-color 150ms cubic-bezier(0.4,0,0.2,1), box-shadow 150ms cubic-bezier(0.4,0,0.2,1); } .ds-input::placeholder { color: #9CA3AF; } .ds-input:focus { border-color: #1B365D; box-shadow: 0 0 0 3px rgba(27,54,93,0.15); } .ds-input:disabled { background: #EFF1F4; opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Book Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Catalog grid item. Shows title, author, category, and copy availability.",
+      "html": "<div class=\"ds-book-card\"><div class=\"ds-book-card__meta\"><span class=\"ds-badge ds-badge--available\">3 Available</span></div><h3 class=\"ds-book-card__title\">Clean Code</h3><p class=\"ds-book-card__author\">Robert C. Martin</p><p class=\"ds-book-card__category\">Computer Science</p></div>",
+      "css": ".ds-book-card { background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 12px; padding: 24px; cursor: pointer; transition: box-shadow 200ms cubic-bezier(0,0,0.2,1), border-color 200ms cubic-bezier(0,0,0.2,1); } .ds-book-card:hover { box-shadow: 0 2px 8px rgba(27,54,93,0.10); border-color: #C5CBD5; } .ds-book-card__meta { margin-bottom: 12px; } .ds-book-card__title { margin: 0 0 4px; font-size: 1rem; font-weight: 600; color: #333333; line-height: 1.4; } .ds-book-card__author { margin: 0 0 8px; font-size: 0.9375rem; color: #6B7280; } .ds-book-card__category { margin: 0; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; color: #9CA3AF; }"
+    },
+    {
+      "name": "Navigation (AppChrome)",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Top navigation bar. Navy chrome, white items, single gold active indicator.",
+      "html": "<nav class=\"ds-nav\"><div class=\"ds-nav__brand\">KNUST Library</div><ul class=\"ds-nav__links\"><li><a class=\"ds-nav__link\" href=\"#\">Catalog</a></li><li><a class=\"ds-nav__link ds-nav__link--active\" href=\"#\">My Loans</a></li><li><a class=\"ds-nav__link\" href=\"#\">Profile</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; background: #1B365D; height: 56px; padding: 0 24px; position: sticky; top: 0; z-index: 100; } .ds-nav__brand { color: #FFFFFF; font-size: 1rem; font-weight: 600; letter-spacing: -0.005em; } .ds-nav__links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; } .ds-nav__link { color: #FFFFFF; text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 8px 12px; border-radius: 6px; opacity: 0.80; transition: opacity 150ms; position: relative; } .ds-nav__link:hover { opacity: 1; } .ds-nav__link--active { opacity: 1; } .ds-nav__link--active::after { content: ''; display: block; position: absolute; bottom: 4px; left: 12px; right: 12px; height: 2px; background: #D4AF37; border-radius: 1px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "badge-available",
+      "description": "Category filter and availability toggle on the catalog screen.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">All</button><button class=\"ds-chip ds-chip--active\">Computer Science</button><button class=\"ds-chip\">Literature</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { background: #FFFFFF; color: #6B7280; border: 1px solid #DDE1E7; border-radius: 9999px; padding: 6px 14px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background 150ms, border-color 150ms, color 150ms; } .ds-chip:hover { background: #EFF1F4; } .ds-chip--active { background: #EEF2F8; border-color: #1B365D; color: #1B365D; } .ds-chip--active:hover { background: #e4ecf6; }"
+    },
+    {
+      "name": "Toast Notification",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Bottom-center notification for action feedback. Slides up, auto-dismisses at 4s.",
+      "html": "<div class=\"ds-toast ds-toast--success\"><p class=\"ds-toast__message\">Borrowed. Due in 14 days.</p></div>",
+      "css": ".ds-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #FFFFFF; border-radius: 8px; padding: 14px 20px; min-width: 280px; max-width: 400px; box-shadow: 0 4px 16px rgba(27,54,93,0.12), 0 1px 4px rgba(27,54,93,0.08); animation: ds-toast-in 200ms cubic-bezier(0,0,0.2,1) both; z-index: 9999; } @keyframes ds-toast-in { from { opacity: 0; transform: translateX(-50%) translateY(14px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } } .ds-toast__message { margin: 0; font-size: 0.9375rem; color: #333333; } .ds-toast--success { border-left: 4px solid #2F6B48; } .ds-toast--error   { border-left: 4px solid #A83C2B; } .ds-toast--info    { border-left: 4px solid #1B365D; }"
+    },
+    {
+      "name": "Stat Tile (Librarian Dashboard)",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Dashboard metric tile. Flat bordered container — never a gradient card.",
+      "html": "<div class=\"ds-stat-tile\"><span class=\"ds-stat-tile__label\">Active Loans</span><span class=\"ds-stat-tile__count\">142</span></div>",
+      "css": ".ds-stat-tile { background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; } .ds-stat-tile__label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; color: #6B7280; } .ds-stat-tile__count { font-size: 1.75rem; font-weight: 600; color: #1B365D; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; } .ds-stat-tile--alert { background: #F6E7E3; border-color: #edcfc8; } .ds-stat-tile--alert .ds-stat-tile__count { color: #A83C2B; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Scholar's Index",
+    "overview": "This is an institutional tool — the kind that must feel authoritative on first use and invisible on the twentieth. The design carries the weight of an academic registry: navy structure, gold as earned signal, soft gray surfaces that hold information without competing with it. Typography does the heavy lifting; layout follows cognitive load. Density when the task demands it, breathing room when it doesn't.\n\nThe system explicitly rejects the government-portal aesthetic: no gray data walls, no sterile form chrome, no dense-and-hopeless layout that makes a simple borrow feel like filing a permit. It also rejects consumer softness — no gradient text, no rounded social-card layouts, no color-everywhere warmth. This is a tool that respects both the student's three minutes and the librarian's three hours.",
+    "keyCharacteristics": [
+      "Navy as hierarchy anchor, never as decoration",
+      "Gold marks action and status exactly once per view",
+      "Every status is visible and exact — never implied",
+      "Familiar affordances that disappear into the task",
+      "Density calibrated to screen context (list/table vs. confirmation/detail)"
+    ],
+    "rules": [
+      { "name": "The Gold Scarcity Rule",    "body": "Gold appears on at most one element per viewport. A scanned screen must immediately know where to look. If two gold elements appear simultaneously, one is decoration — remove it.", "section": "colors" },
+      { "name": "The Status Independence Rule", "body": "No semantic color is ever the sole carrier of meaning. Every status has a text label. Color reinforces; it never replaces.", "section": "colors" },
+      { "name": "The Tabular Number Rule",   "body": "Any element displaying a number — fine amounts, loan counts, dates, IDs — uses font-variant-numeric: tabular-nums. Proportional digits in a table or data field are prohibited.", "section": "typography" },
+      { "name": "The Weight-Only Emphasis Rule", "body": "Emphasis inside body text uses font-weight: 600. No italics for UI state. Italic is reserved for book titles and author names — semantic, never decorative.", "section": "typography" },
+      { "name": "The Two-Shadow Rule",       "body": "Only hover-lift and float shadow levels exist. No intermediate level. If you need a third level, the layout is wrong — fix the structure.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use navy (#1B365D) for all primary interactive controls, headers, and navigation chrome.",
+      "Do use gold (#D4AF37) for exactly one element per viewport — the active nav indicator or a highlighted state.",
+      "Do apply font-variant-numeric: tabular-nums to every field and column displaying numbers.",
+      "Do pair every semantic color with a text label. Color reinforces; it never replaces.",
+      "Do use 24px padding on student-facing screens and 16px on dense librarian admin screens.",
+      "Do use font-weight: 600 for inline text emphasis. Reserve italics for book and author names.",
+      "Do cap prose text at 70ch.",
+      "Do make every interactive element have visible hover, focus, and active states."
+    ],
+    "donts": [
+      "Don't build gray data walls, use Windows-era form controls, or produce sterile government-portal table layouts.",
+      "Don't use gradient text (background-clip: text with a gradient). Any heading, any context.",
+      "Don't use border-left greater than 1px as a colored accent stripe on cards or list items.",
+      "Don't use gold as a button background or card surface fill. Gold signals; it does not surface.",
+      "Don't add box shadows to elements at rest. Shadows are hover and float states only.",
+      "Don't use the hero-metric template (big number + gradient accent + supporting stats row) for dashboard tiles.",
+      "Don't reinvent standard affordances. Tables, forms, tabs, and buttons must look exactly like what they are.",
+      "Don't use Newsreader or any serif font for UI chrome, buttons, labels, or data cells.",
+      "Don't animate layout properties. Transitions on opacity, transform, background-color, box-shadow, border-color only.",
+      "Don't suppress visual feedback on interaction state. Every button, link, and input needs a visible hover and focus treatment."
+    ]
+  }
+}

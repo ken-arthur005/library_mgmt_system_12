@@ -23,16 +23,16 @@ export default function Register() {
     e.preventDefault();
     setError('');
     if (!form.full_name.trim() || !form.email.trim() || !form.password) {
-      setError('Please complete all required fields.'); return;
+      setError('Fill in all required fields to continue.'); return;
     }
     if (form.member_type === 'STUDENT' && !form.matric_no.trim()) {
-      setError('Students must provide an index number.'); return;
+      setError('An index number is required for student accounts.'); return;
     }
     if (form.member_type === 'STAFF' && !form.staff_id.trim()) {
-      setError('Staff must provide a staff ID.'); return;
+      setError('A staff ID is required for staff accounts.'); return;
     }
     if (form.password !== form.confirm) {
-      setError('Passwords do not match.'); return;
+      setError('The passwords you entered do not match.'); return;
     }
 
     const body = {
@@ -51,7 +51,7 @@ export default function Register() {
       await login(form.email.trim(), form.password);
       navigate('/catalog', { replace: true });
     } catch (err) {
-      const msg = err?.body?.message || err?.body?.error || 'Registration failed. Please try again.';
+      const msg = err?.body?.message || err?.body?.error || 'Account registration failed. Please try again.';
       setError(msg);
     } finally {
       setLoading(false);
@@ -70,12 +70,15 @@ export default function Register() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 24px 80px' }}>
       <div style={{ width: '100%', maxWidth: 520, animation: 'fadeUp .4s ease' }}>
+        <div style={{ marginBottom: 28 }}>
+          <img src="/logo.png" alt="KNUST Library" style={{ height: 38, width: 'auto', display: 'block' }} />
+        </div>
         <Link to="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--muted)', font: '500 13.5px var(--ui)', textDecoration: 'none', marginBottom: 26 }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          Back to sign in
+          Back to login
         </Link>
-        <h1 style={{ font: '600 38px var(--serif)', letterSpacing: '-.01em', lineHeight: 1.13, margin: '0 0 6px' }}>Create your library account</h1>
-        <p style={{ font: '400 16px var(--serif)', color: 'var(--muted)', margin: '0 0 30px' }}>It takes a minute. Your library card number is issued on the spot.</p>
+        <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '0 0 6px' }}>Register your library account</h1>
+        <p style={{ font: '400 15px var(--ui)', color: 'var(--muted)', margin: '0 0 30px' }}>A library card number will be assigned to your account upon registration.</p>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 30 }}>
           <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 18 }}>
@@ -96,7 +99,7 @@ export default function Register() {
             </div>
 
             <div>
-              <label style={labelStyle}>Member type</label>
+              <label style={labelStyle}>Account type</label>
               <div style={{ display: 'flex', gap: 9 }}>
                 {MEMBER_TYPES.map(t => {
                   const active = form.member_type === t;
@@ -142,7 +145,7 @@ export default function Register() {
               type="submit" disabled={loading}
               style={{ width: '100%', background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 10, padding: 13, font: '600 15px var(--ui)', cursor: loading ? 'wait' : 'pointer', marginTop: 4, opacity: loading ? 0.7 : 1 }}
             >
-              {loading ? 'Creating account…' : 'Create account'}
+              {loading ? 'Registering…' : 'Register'}
             </button>
           </form>
         </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import AppChrome from '../components/AppChrome';
 import { useToast } from '../components/Toast';
 import { apiFetch } from '../lib/api';
@@ -50,7 +51,7 @@ export default function Approvals() {
       toast(successMsg);
       await load();
     } catch (err) {
-      toast(err?.body?.message || 'Something went wrong. Try again.');
+      toast(err?.body?.message || 'An error occurred. Please try again.');
     } finally {
       setActing(null);
     }
@@ -63,13 +64,13 @@ export default function Approvals() {
     return (
       <div style={{ marginBottom: 32 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 14 }}>
-          <h2 style={{ font: '600 22px var(--serif)', margin: 0 }}>{title}</h2>
+          <h2 style={{ font: '600 1.25rem/1.3 var(--ui)', letterSpacing: '-.005em', margin: 0 }}>{title}</h2>
           <span style={{ font: '500 13px var(--ui)', color: 'var(--muted)' }}>{subtitle}</span>
         </div>
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden' }}>
           {items.length === 0 && (
-            <div style={{ padding: '36px 22px', textAlign: 'center', color: 'var(--muted)', font: '400 14px var(--serif)' }}>
-              No pending {title.toLowerCase()} right now.
+            <div style={{ padding: '36px 22px', textAlign: 'center', color: 'var(--muted)', font: '400 14px var(--ui)' }}>
+              No pending {title.toLowerCase()}.
             </div>
           )}
           {items.map(loan => {
@@ -79,9 +80,9 @@ export default function Approvals() {
               <div key={loan.loan_id} style={{ display: 'grid', gridTemplateColumns: '1.4fr 1.6fr 1fr', gap: 16, alignItems: 'center', padding: '18px 22px', borderBottom: '1px solid var(--border)' }}>
                 {/* Member */}
                 <div>
-                  <div style={{ font: '600 14.5px var(--ui)', color: 'var(--text)' }}>{user?.full_name ?? '…'}</div>
+                  <Link to={`/dashboard/members?uid=${loan.user_id}`} style={{ font: '600 14.5px var(--ui)', color: 'var(--primary)', textDecoration: 'underline', textUnderlineOffset: 2 }}>{user?.full_name ?? '…'}</Link>
                   <div style={{ font: '400 12.5px var(--ui)', color: 'var(--muted)', marginTop: 2 }}>
-                    {user?.card_number ?? ''} · {user?.member_type ? user.member_type.charAt(0) + user.member_type.slice(1).toLowerCase() : ''}
+                    {user?.card_number ?? ''}{user?.member_type ? ' · ' + user.member_type.charAt(0) + user.member_type.slice(1).toLowerCase() : ''}
                   </div>
                 </div>
                 {/* Book */}
@@ -109,28 +110,28 @@ export default function Approvals() {
   return (
     <AppChrome>
       <main style={{ maxWidth: 1000, margin: '0 auto', padding: '40px 24px 90px', animation: 'fadeUp .35s ease' }}>
-        <h1 style={{ font: '600 38px var(--serif)', letterSpacing: '-.01em', lineHeight: 1.13, margin: '0 0 6px' }}>Approvals</h1>
+        <h1 style={{ font: '600 1.75rem/1.2 var(--ui)', letterSpacing: '-.01em', margin: '0 0 6px' }}>Approvals</h1>
         <p style={{ font: '400 15px var(--ui)', color: 'var(--muted)', margin: '0 0 28px' }}>
-          {loading ? 'Loading…' : `${borrowRequests.length} borrow request${borrowRequests.length !== 1 ? 's' : ''}, ${returnRequests.length} return request${returnRequests.length !== 1 ? 's' : ''} pending`}
+          {loading ? 'Loading requests…' : `${borrowRequests.length} borrow ${borrowRequests.length === 1 ? 'request' : 'requests'} and ${returnRequests.length} return ${returnRequests.length === 1 ? 'request' : 'requests'} pending`}
         </p>
 
         {!loading && (
           <>
             <Section
               title="Borrow Requests"
-              subtitle="Members waiting for you to hand over the book"
+              subtitle="Approve to issue the copy to the borrower"
               items={borrowRequests}
               renderActions={loan => (
                 <>
                   <button
                     disabled={!!acting}
-                    onClick={() => act(loan.loan_id, 'approve', `Approved — book issued to ${users[loan.user_id]?.full_name ?? 'member'}.`)}
+                    onClick={() => act(loan.loan_id, 'approve', `Approved. Copy issued to ${users[loan.user_id]?.full_name ?? 'member'}.`)}
                     style={{ ...btnBase, background: 'var(--primary)', color: '#fff', opacity: acting ? 0.7 : 1 }}>
                     {acting === loan.loan_id + 'approve' ? '…' : 'Approve'}
                   </button>
                   <button
                     disabled={!!acting}
-                    onClick={() => act(loan.loan_id, 'reject', `Request rejected.`)}
+                    onClick={() => act(loan.loan_id, 'reject', `Borrow request rejected.`)}
                     style={{ ...btnBase, background: 'var(--bad-bg)', color: 'var(--bad-fg)', opacity: acting ? 0.7 : 1 }}>
                     {acting === loan.loan_id + 'reject' ? '…' : 'Reject'}
                   </button>
@@ -140,12 +141,12 @@ export default function Approvals() {
 
             <Section
               title="Return Requests"
-              subtitle="Members who have physically brought the book back"
+              subtitle="Confirm once the physical copy has been returned"
               items={returnRequests}
               renderActions={loan => (
                 <button
                   disabled={!!acting}
-                  onClick={() => act(loan.loan_id, 'confirm-return', `Return confirmed. Book marked available.`)}
+                  onClick={() => act(loan.loan_id, 'confirm-return', `Return confirmed. Copy marked as available.`)}
                   style={{ ...btnBase, background: 'var(--ok-bg)', color: 'var(--ok-fg)', border: '1px solid var(--ok-fg)', opacity: acting ? 0.7 : 1 }}>
                   {acting === loan.loan_id + 'confirm-return' ? '…' : 'Confirm Return'}
                 </button>
